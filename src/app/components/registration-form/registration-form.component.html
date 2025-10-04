@@ -1,0 +1,171 @@
+<div class="min-h-screen bg-gray-100 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-md w-full space-y-8">
+    <div class="bg-white rounded-lg shadow-lg p-8">
+      <!-- Header -->
+      <div class=" mb-8 text-left">
+        <h2 class="text-3xl font-bold text-gray-900 mb-2">Register</h2>
+        <p class="text-gray-600">Please fill in the information below to register</p>
+      </div>
+
+      <!-- Registration Form -->
+      <form [formGroup]="registrationForm" (ngSubmit)="onSubmit()" class="space-y-6">
+        
+        <!-- First Name and Last Name Row -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="firstName" class="block text-sm font-medium text-gray-700 mb-1">
+              First name
+            </label>
+            <input
+              id="firstName"
+              type="text"
+              formControlName="firstName"
+              [appValidationFeedback]="true"
+              placeholder="Enter your first name"
+              class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+            />
+            <div *ngIf="isFieldInvalid('firstName')" class="mt-1 text-sm text-red-600">
+              {{ getFieldError('firstName') }}
+            </div>
+          </div>
+
+          <div>
+            <label for="lastName" class="block text-sm font-medium text-gray-700 mb-1">
+              Last name
+            </label>
+            <input
+              id="lastName"
+              type="text"
+              formControlName="lastName"
+              [appValidationFeedback]="true"
+              placeholder="Enter your last name"
+              class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+            />
+            <div *ngIf="isFieldInvalid('lastName')" class="mt-1 text-sm text-red-600">
+              {{ getFieldError('lastName') }}
+            </div>
+          </div>
+        </div>
+
+        <!-- Age and Email Row -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="age" class="block text-sm font-medium text-gray-700 mb-1">
+              Age
+            </label>
+            <input
+              id="age"
+              type="number"
+              formControlName="age"
+              [appValidationFeedback]="true"
+              placeholder="Enter your age"
+              class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+            />
+            <div *ngIf="isFieldInvalid('age')" class="mt-1 text-sm text-red-600">
+              {{ getFieldError('age') }}
+            </div>
+          </div>
+
+          <div>
+            <label for="email" class="block text-sm font-medium text-gray-700 mb-1">
+              Work email
+            </label>
+            <input
+              id="email"
+              type="email"
+              formControlName="email"
+              [appValidationFeedback]="true"
+              placeholder="Enter your work email"
+              class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+            />
+            <div *ngIf="isFieldInvalid('email')" class="mt-1 text-sm text-red-600">
+              {{ getFieldError('email') }}
+            </div>
+          </div>
+        </div>
+
+        <!-- Gender Selection -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-3">
+            Gender
+          </label>
+          <div class="flex space-x-6">
+            <label *ngFor="let option of genderOptions" class="flex items-center">
+              <input
+                type="radio"
+                [value]="option"
+                formControlName="gender"
+                class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300"
+              />
+              <span class="ml-2 text-sm text-gray-700">{{ option }}</span>
+            </label>
+          </div>
+          <div *ngIf="isFieldInvalid('gender')" class="mt-1 text-sm text-red-600">
+            {{ getFieldError('gender') }}
+          </div>
+        </div>
+
+        <!-- Password Fields -->
+        <div>
+          <label for="password" class="block text-sm font-medium text-gray-700 mb-1">
+            Password
+          </label>
+          <input
+            id="password"
+            type="password"
+            formControlName="password"
+            [appValidationFeedback]="true"
+            placeholder="Enter your password"
+            class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+          />
+          <div *ngIf="isFieldInvalid('password')" class="mt-1 text-sm text-red-600">
+            {{ getFieldError('password') }}
+          </div>
+        </div>
+
+        <div>
+          <label for="confirmPassword" class="block text-sm font-medium text-gray-700 mb-1">
+            Confirm password
+          </label>
+          <input
+            id="confirmPassword"
+            type="password"
+            formControlName="confirmPassword"
+            [appValidationFeedback]="true"
+            placeholder="Confirm your password"
+            class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+          />
+          <div *ngIf="isFieldInvalid('confirmPassword')" class="mt-1 text-sm text-red-600">
+            {{ getFieldError('confirmPassword') }}
+          </div>
+        </div>
+
+        <!-- Terms and Conditions -->
+        <div class="flex items-start">
+          <input
+            id="terms"
+            type="checkbox"
+            formControlName="terms"
+            class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded mt-1"
+          />
+          <label for="terms" class="ml-2 text-sm text-gray-700">
+            I agree with 
+            <a href="#" class="text-blue-600 hover:text-blue-500 underline">terms and conditions</a>
+          </label>
+        </div>
+        <div *ngIf="isFieldInvalid('terms')" class="text-sm text-red-600">
+          {{ getFieldError('terms') }}
+        </div>
+
+        <!-- Submit Button -->
+        <button
+          type="submit"
+          [disabled]="registrationForm.invalid"
+          class="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors"
+        >
+          Register
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
